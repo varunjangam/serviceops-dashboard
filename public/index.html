@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceOps Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="brand">SERVICEOPS</p>
+      <h1>Operations dashboard</h1>
+      <p>Service usage, reliability, and cost</p>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Filters</h2>
+      <form id="filters">
+        <label>Service<select name="service" id="service"><option value="">All services</option></select></label>
+        <label>Start date<input type="date" name="startDate" aria-describedby="date-note"></label>
+        <label>End date<input type="date" name="endDate" aria-describedby="date-note"></label>
+        <button type="submit">Apply filters</button>
+        <button type="reset" class="secondary">Reset</button>
+      </form>
+      <p id="date-note" class="detail">Both dates are inclusive.</p>
+    </section>
+    <p id="usage-status" role="status">Loading usage and metrics…</p>
+    <section aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Key metrics</h2>
+      <div class="metrics">
+        <article class="panel metric"><h3>Request-weighted error rate</h3><p class="value" id="error-rate">—</p></article>
+        <article class="panel metric"><h3>Peak daily p95 latency</h3><p class="value" id="peak">—</p><p class="detail" id="peak-detail"></p></article>
+        <article class="panel metric"><h3>Cost per 1,000 requests</h3><p class="value" id="unit-cost">—</p></article>
+      </div>
+    </section>
+    <div class="results">
+      <section class="panel usage" aria-labelledby="usage-title">
+        <div class="section-head"><h2 id="usage-title">Usage records</h2><p class="detail" id="count"></p></div>
+        <div class="table-scroll" id="table-scroll" role="region" aria-labelledby="usage-title" tabindex="0" hidden>
+          <table aria-labelledby="usage-title">
+            <thead><tr>
+              <th scope="col">Date</th><th scope="col">Service</th><th scope="col">Region</th>
+              <th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">p95 latency</th><th scope="col">Cost (USD)</th>
+            </tr></thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel quality" aria-labelledby="quality-title">
+        <h2 id="quality-title">Data quality</h2>
+        <p class="detail">Entire dataset</p>
+        <p id="quality-status" role="status">Loading data quality…</p>
+        <ul id="quality-items"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
